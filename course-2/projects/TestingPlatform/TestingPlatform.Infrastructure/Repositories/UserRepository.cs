@@ -33,7 +33,7 @@ namespace TestingPlatform.Infrastructure.Repositories
             
             user.FirstName = userDto.FirstName;
             user.LastName = userDto.LastName;
-            user.MiddleName = userDto.Email;
+            user.MiddleName = userDto.MiddleName;
             user.PasswordHash = userDto.Password;
             
             await appDbContext.AddAsync(user);
