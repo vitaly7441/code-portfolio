@@ -14,6 +14,7 @@ Log.Logger = new LoggerConfiguration()
     .WriteTo.File(
         formatter: new JsonFormatter(),
         path: "logs/structured-.json")
+    .WriteTo.SQLite("logs/logs.db")
     .CreateLogger();
 
 builder.Host.UseSerilog();
@@ -29,6 +30,7 @@ builder.Services.AddAutoMapper(cfg => cfg.AddMaps("TestingPlatform.Infrastructur
 
 builder.Services.AddScoped<IGroupRepository, GroupRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IAttemptRepository, AttemptRepository>();
 
 builder.Services.AddAutoMapper(cfg => cfg.AddMaps("TestingPlatform"));
 builder.Services.AddScoped<IStudentRepository, StudentRepository>();
