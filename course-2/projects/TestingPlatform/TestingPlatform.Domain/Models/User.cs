@@ -58,7 +58,7 @@ namespace TestingPlatform.Domain.Models
         /// <summary>
         /// Время создания
         /// </summary>
-        public DateTimeOffset CreatedAt { get; set; }
+        public DateTime CreatedAt { get; set; }
 
         /// <summary>
         /// Если роль студент - должна быть запись в таблице Student

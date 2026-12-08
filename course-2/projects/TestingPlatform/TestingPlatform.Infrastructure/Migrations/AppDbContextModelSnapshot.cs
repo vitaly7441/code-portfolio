@@ -17,21 +17,6 @@ namespace TestingPlatform.Infrastructure.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "8.0.33");
 
-            modelBuilder.Entity("CourseTest", b =>
-                {
-                    b.Property<int>("CoursesId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("TestsId")
-                        .HasColumnType("INTEGER");
-
-                    b.HasKey("CoursesId", "TestsId");
-
-                    b.HasIndex("TestsId");
-
-                    b.ToTable("CourseTest");
-                });
-
             modelBuilder.Entity("GroupStudent", b =>
                 {
                     b.Property<int>("GroupsId")
@@ -79,10 +64,10 @@ namespace TestingPlatform.Infrastructure.Migrations
                     b.Property<int?>("Score")
                         .HasColumnType("INTEGER");
 
-                    b.Property<DateTimeOffset>("StartedAt")
+                    b.Property<DateTime>("StartedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT")
-                        .HasDefaultValue(new DateTimeOffset(new DateTime(2026, 11, 4, 18, 30, 8, 117, DateTimeKind.Unspecified).AddTicks(1240), new TimeSpan(0, 0, 0, 0, 0)));
+                        .HasDefaultValue(new DateTime(2026, 12, 8, 9, 31, 15, 243, DateTimeKind.Utc).AddTicks(1420));
 
                     b.Property<int>("StudentId")
                         .HasColumnType("INTEGER");
@@ -90,7 +75,7 @@ namespace TestingPlatform.Infrastructure.Migrations
                     b.Property<int?>("StudentId1")
                         .HasColumnType("INTEGER");
 
-                    b.Property<DateTimeOffset?>("SubmittedAt")
+                    b.Property<DateTime?>("SubmittedAt")
                         .HasColumnType("TEXT");
 
                     b.Property<int>("TestId")
@@ -270,25 +255,19 @@ namespace TestingPlatform.Infrastructure.Migrations
                     b.Property<int>("AnswerType")
                         .HasColumnType("INTEGER");
 
-                    b.Property<DateTimeOffset>("CreatedAt")
+                    b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT")
-                        .HasDefaultValue(new DateTimeOffset(new DateTime(2026, 11, 4, 18, 30, 8, 115, DateTimeKind.Unspecified).AddTicks(8080), new TimeSpan(0, 0, 0, 0, 0)));
+                        .HasDefaultValue(new DateTime(2026, 12, 8, 9, 31, 15, 240, DateTimeKind.Utc).AddTicks(7410));
 
-                    b.Property<DateTimeOffset>("Deadline")
+                    b.Property<DateTime>("Deadline")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<int?>("DirectionId")
-                        .HasColumnType("INTEGER");
-
                     b.Property<int?>("DurationMinutes")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int?>("GroupId")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("IsPublic")
@@ -307,14 +286,8 @@ namespace TestingPlatform.Infrastructure.Migrations
                     b.Property<int?>("PassingScore")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int?>("ProjectId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<DateTimeOffset>("PublishedAt")
+                    b.Property<DateTime>("PublishedAt")
                         .HasColumnType("TEXT");
-
-                    b.Property<int?>("StudentId")
-                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Title")
                         .IsRequired()
@@ -325,14 +298,6 @@ namespace TestingPlatform.Infrastructure.Migrations
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("DirectionId");
-
-                    b.HasIndex("GroupId");
-
-                    b.HasIndex("ProjectId");
-
-                    b.HasIndex("StudentId");
 
                     b.ToTable("Tests");
                 });
@@ -453,10 +418,10 @@ namespace TestingPlatform.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<DateTimeOffset>("CreatedAt")
+                    b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT")
-                        .HasDefaultValue(new DateTimeOffset(new DateTime(2026, 11, 4, 18, 30, 8, 114, DateTimeKind.Unspecified).AddTicks(3380), new TimeSpan(0, 0, 0, 0, 0)));
+                        .HasDefaultValue(new DateTime(2026, 12, 8, 9, 31, 15, 240, DateTimeKind.Utc).AddTicks(2940));
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -577,21 +542,6 @@ namespace TestingPlatform.Infrastructure.Migrations
                     b.ToTable("UserTextAnswers");
                 });
 
-            modelBuilder.Entity("CourseTest", b =>
-                {
-                    b.HasOne("TestingPlatform.Domain.Models.Course", null)
-                        .WithMany()
-                        .HasForeignKey("CoursesId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("TestingPlatform.Domain.Models.Test", null)
-                        .WithMany()
-                        .HasForeignKey("TestsId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
             modelBuilder.Entity("GroupStudent", b =>
                 {
                     b.HasOne("TestingPlatform.Domain.Models.Group", null)
@@ -688,25 +638,6 @@ namespace TestingPlatform.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
-                });
-
-            modelBuilder.Entity("TestingPlatform.Domain.Models.Test", b =>
-                {
-                    b.HasOne("TestingPlatform.Domain.Models.Direction", null)
-                        .WithMany("Tests")
-                        .HasForeignKey("DirectionId");
-
-                    b.HasOne("TestingPlatform.Domain.Models.Group", null)
-                        .WithMany("Tests")
-                        .HasForeignKey("GroupId");
-
-                    b.HasOne("TestingPlatform.Domain.Models.Project", null)
-                        .WithMany("Tests")
-                        .HasForeignKey("ProjectId");
-
-                    b.HasOne("TestingPlatform.Domain.Models.Student", null)
-                        .WithMany("Tests")
-                        .HasForeignKey("StudentId");
                 });
 
             modelBuilder.Entity("TestingPlatform.Domain.Models.TestCourse", b =>
@@ -918,13 +849,6 @@ namespace TestingPlatform.Infrastructure.Migrations
                     b.Navigation("Groups");
 
                     b.Navigation("TestDirection");
-
-                    b.Navigation("Tests");
-                });
-
-            modelBuilder.Entity("TestingPlatform.Domain.Models.Group", b =>
-                {
-                    b.Navigation("Tests");
                 });
 
             modelBuilder.Entity("TestingPlatform.Domain.Models.Project", b =>
@@ -932,8 +856,6 @@ namespace TestingPlatform.Infrastructure.Migrations
                     b.Navigation("Groups");
 
                     b.Navigation("TestProject");
-
-                    b.Navigation("Tests");
                 });
 
             modelBuilder.Entity("TestingPlatform.Domain.Models.Question", b =>
@@ -948,8 +870,6 @@ namespace TestingPlatform.Infrastructure.Migrations
                     b.Navigation("Attempts");
 
                     b.Navigation("TestResults");
-
-                    b.Navigation("Tests");
                 });
 
             modelBuilder.Entity("TestingPlatform.Domain.Models.Test", b =>

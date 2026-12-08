@@ -44,19 +44,19 @@ namespace TestingPlatform.Domain.Models
         /// <summary>
         /// Когда создан
         /// </summary>
-        public DateTimeOffset CreatedAt { get; set; }
+        public DateTime CreatedAt { get; set; }
 
         /// <summary>
         /// Когда опубликован (стал доступен студентам)
         /// </summary>
         [Required]
-        public DateTimeOffset PublishedAt { get; set; }
+        public DateTime PublishedAt { get; set; }
 
         /// <summary>
         /// Срок выполнения теста
         /// </summary>
         [Required]
-        public DateTimeOffset Deadline { get; set; }
+        public DateTime Deadline { get; set; }
 
         /// <summary>
         /// Время на выполнение теста
@@ -94,6 +94,10 @@ namespace TestingPlatform.Domain.Models
         public List<TestProject> TestProjects { get; set; } = new List<TestProject>();
 
         public List<Course> Courses { get; set; } = new();
+        public List<Student> Students { get; set; } = new();
+        public List<Project> Projects { get; set; } = new();
+        public List<Group> Groups { get; set; } = new();
+        public List<Direction> Directions { get; set; } = new();
 
         /// <summary>
         /// Список курсов, для которых доступен тест

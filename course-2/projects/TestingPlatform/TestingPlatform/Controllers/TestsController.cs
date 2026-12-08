@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Mvc;
 using TestingPlatform.Application.Dtos;
 using TestingPlatform.Application.Interfaces;
-using TestingPlatform.Domain.Models;
 using TestingPlatform.Requests.Test;
 using TestingPlatform.Responses.Test;
 
@@ -13,14 +12,27 @@ namespace TestingPlatform.Controllers;
 public class TestsController(ITestRepository testRepository, IMapper mapper) : ControllerBase
 {
     [HttpGet]
-    public async Task<IActionResult> GetAll()
+    public async Task<IActionResult> GetAll(
+        [FromQuery] bool? isPublic,
+        [FromQuery] List<int> groupIds,
+        [FromQuery] List<int> studentIds)
     {
-        var test = await testRepository.GetAllAsync();
-        return Ok(mapper.Map<IEnumerable<TestResponse>>(test));
-    }
+        var tests = await testRepository.GetAllAsync(
+            isPublic,
+            groupIds ?? new List<int>(),
+            studentIds ?? new List<int>());
 
-    [HttpGet("{id}")]
-    public async Task<IActionResult> GetTestById(int id)
+        return Ok(mapper.Map<IEnumerable<TestResponse>>(tests));
+    }
+    
+    [HttpGet("student/{studentId:int}")]
+    public async Task<IActionResult> GetAllForStudent(int studentId)
+    {
+        var tests = await testRepository.GetAllForStudent(studentId);
+        return Ok(mapper.Map<IEnumerable<TestResponse>>(tests));
+    }
+    [HttpGet("{id:int}")]
+    public async Task<IActionResult> GetById(int id)
     {
         var test = await testRepository.GetByIdAsync(id);
         return Ok(mapper.Map<TestResponse>(test));
@@ -30,17 +42,17 @@ public class TestsController(ITestRepository testRepository, IMapper mapper) : C
     public async Task<IActionResult> Create([FromBody] CreateTestRequest request)
     {
         var id = await testRepository.CreateAsync(mapper.Map<TestDto>(request));
-        return StatusCode(StatusCodes.Status201Created, new {Id=id});
+        return StatusCode(StatusCodes.Status201Created, new { Id = id });
     }
 
-    [HttpPut("{id}")]
+    [HttpPut("{id:int}")]
     public async Task<IActionResult> Update([FromBody] UpdateTestRequest request)
     {
         await testRepository.UpdateAsync(mapper.Map<TestDto>(request));
         return NoContent();
     }
 
-    [HttpDelete("{id}")]
+    [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {
         await testRepository.DeleteAsync(id);

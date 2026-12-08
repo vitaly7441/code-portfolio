@@ -16,12 +16,12 @@ namespace TestingPlatform.Domain.Models
         /// <summary>
         /// Время старта
         /// </summary>
-        public DateTimeOffset StartedAt { get; set; }
+        public DateTime StartedAt { get; set; }
 
         /// <summary>
         /// Время проверки
         /// </summary>
-        public DateTimeOffset? SubmittedAt { get; set; }
+        public DateTime? SubmittedAt { get; set; }
 
         /// <summary>
         /// Счет

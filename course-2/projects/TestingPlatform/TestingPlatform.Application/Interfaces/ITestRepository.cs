@@ -2,15 +2,24 @@ using TestingPlatform.Application.Dtos;
 
 namespace TestingPlatform.Application.Interfaces;
 
-
 public interface ITestRepository
 {
     /// <summary>
-    /// Получить список тестов
+    /// Получить все тесты.
     /// </summary>
-    /// <returns>Список студентов</returns>
-    Task<IEnumerable<TestDto>> GetAllAsync();
+    /// <param name="isPublic">Опубликован ли тест</param>
+    /// <param name="groupIds">Идентификаторы групп</param>
+    /// <param name="studentIds">Идентификаторы студентов</param>
+    /// <returns>Массив тестов.</returns>
+    Task<IEnumerable<TestDto>> GetAllAsync(bool? isPublic, List<int> groupIds, List<int> studentIds);
 
+    /// <summary>
+    /// Получить все тесты для студента.
+    /// </summary>
+    /// <param name="studentId">Идентификатор студента</param>
+    /// <returns></returns>
+    Task<IEnumerable<TestDto>> GetAllForStudent(int studentId);
+  
     /// <summary>
     /// Получить тест по идентификатору.
     /// </summary>
@@ -19,9 +28,9 @@ public interface ITestRepository
     Task<TestDto> GetByIdAsync(int id);
 
     /// <summary>
-    /// Добавить новоый тест.
+    /// Создать новый тест.
     /// </summary>
-    /// <param name="studentDto">Модель создания нового теста.</param>
+    /// <param name="testDto">Модель создания нового теста.</param>
     /// <returns>Идентификатор нового теста.</returns>
     Task<int> CreateAsync(TestDto testDto);
 
@@ -32,7 +41,7 @@ public interface ITestRepository
     Task UpdateAsync(TestDto testDto);
 
     /// <summary>
-    /// Удалить тест.
+    /// Удалить курс.
     /// </summary>
     /// <param name="id">Идентификатор теста.</param>
     Task DeleteAsync(int id);

@@ -16,11 +16,11 @@ public class TestDto
 
     public AnswerType AnswerType { get; set; }
 
-    public DateTimeOffset CreatedAt { get; set; }
+    public DateTime CreatedAt { get; set; }
 
-    public DateTimeOffset PublishedAt { get; set; }
+    public DateTime PublishedAt { get; set; }
 
-    public DateTimeOffset Deadline { get; set; }
+    public DateTime Deadline { get; set; }
 
     public int? DurationMinutes { get; set; }
 
@@ -29,4 +29,10 @@ public class TestDto
     public int? PassingScore { get; set; }
 
     public int? MaxAttempts { get; set; }
+    
+    public List<StudentDto> Students { get; set; }
+    public List<ProjectDto> Projects { get; set; }
+    public List<CourseDto> Courses { get; set; }
+    public List<GroupDto> Groups { get; set; }
+    public List<DirectionDto> Directions { get; set; }
 }

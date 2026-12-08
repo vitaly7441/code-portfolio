@@ -41,7 +41,7 @@ namespace TestingPlatform.Infrastructure {
                 e.Property(x => x.Email).IsRequired();
                 e.Property(x => x.FirstName).IsRequired();
                 e.Property(x => x.LastName).IsRequired();
-                e.Property(x => x.CreatedAt).HasDefaultValue(DateTimeOffset.UtcNow);
+                e.Property(x => x.CreatedAt).HasDefaultValue(DateTime.UtcNow);;
                 
                 e.HasOne(x => x.Student)
                     .WithOne(s => s.User)
@@ -91,41 +91,11 @@ namespace TestingPlatform.Infrastructure {
                 e.HasIndex(x => x.Name).IsUnique();
             });
 
-            modelBuilder.Entity<TestCourse>(e =>
-            {
-                e.HasKey(tc => new { tc.CourseId, tc.TestId });
-
-                e.HasOne(x => x.Course)
-                    .WithMany(d => d.TestCourses)
-                    .HasForeignKey(x => x.CourseId)
-                    .OnDelete(DeleteBehavior.Cascade);
-
-                e.HasOne(x => x.Test)
-                    .WithMany(d => d.TestCourses)
-                    .HasForeignKey(x => x.TestId)
-                    .OnDelete(DeleteBehavior.Cascade);
-            });
-
             modelBuilder.Entity<Project>(e =>
             {
                 e.HasKey(x => x.Id);
                 e.Property(x => x.Name).IsRequired();
                 e.HasIndex(x => x.Name).IsUnique();
-            });
-
-            modelBuilder.Entity<TestProject>(e =>
-            {
-                e.HasKey(tc => new { tc.ProjectId, tc.TestId });
-
-                e.HasOne(x => x.Project)
-                    .WithMany(d => d.TestProject)
-                    .HasForeignKey(x => x.ProjectId)
-                    .OnDelete(DeleteBehavior.Cascade);
-
-                e.HasOne(x => x.Test)
-                    .WithMany(d => d.TestProjects)
-                    .HasForeignKey(x => x.TestId)
-                    .OnDelete(DeleteBehavior.Cascade);
             });
 
             modelBuilder.Entity<Direction>(e =>
@@ -134,22 +104,7 @@ namespace TestingPlatform.Infrastructure {
                 e.Property(x => x.Name).IsRequired();
                 e.HasIndex(x => x.Name).IsUnique();
             });
-
-            modelBuilder.Entity<TestDirection>(e =>
-            {
-                e.HasKey(tc => new { tc.DirectionId, tc.TestId });
-
-                e.HasOne(x => x.Direction)
-                    .WithMany(d => d.TestDirection)
-                    .HasForeignKey(x => x.DirectionId)
-                    .OnDelete(DeleteBehavior.Cascade);
-
-                e.HasOne(x => x.Test)
-                    .WithMany(d => d.TestDirections)
-                    .HasForeignKey(x => x.TestId)
-                    .OnDelete(DeleteBehavior.Cascade);
-            });
-
+            
             modelBuilder.Entity<Test>(e =>
             {
                 e.HasKey(e => e.Id);
@@ -159,7 +114,7 @@ namespace TestingPlatform.Infrastructure {
                 e.Property(e => e.IsRepeatable).HasDefaultValue(false);
                 e.Property(e => e.Type)
                     .HasConversion<string>();
-                e.Property(e => e.CreatedAt).HasDefaultValue(DateTimeOffset.UtcNow);
+                e.Property(e => e.CreatedAt).HasDefaultValue(DateTime.UtcNow);
                 e.Property(x => x.PublishedAt).IsRequired();
                 e.Property(x => x.Deadline).IsRequired();
                 e.Property(e => e.IsPublic).HasDefaultValue(false);
@@ -169,36 +124,106 @@ namespace TestingPlatform.Infrastructure {
                     .HasForeignKey(x => x.TestId)
                     .OnDelete(DeleteBehavior.Cascade);
             });
+            
+            modelBuilder.Entity<Test>()
+                .HasMany(t => t.Students)
+                .WithMany(s => s.Tests)
+                .UsingEntity<TestStudent>(
+                    j => j
+                        .HasOne(x => x.Student)
+                        .WithMany()
+                        .HasForeignKey(x => x.StudentId)
+                        .OnDelete(DeleteBehavior.Cascade),
+                    j => j
+                        .HasOne(x => x.Test)
+                        .WithMany(t => t.TestStudents)
+                        .HasForeignKey(x => x.TestId)
+                        .OnDelete(DeleteBehavior.Cascade),
+                    j =>
+                    {
+                        j.HasKey(x => new { x.TestId, x.StudentId });
+                        j.ToTable("test_students");
+                    });
 
-            modelBuilder.Entity<TestStudent>(e =>
-            {
-                e.HasKey(ts => new { ts.TestId, ts.StudentId });
-                e.ToTable("test_students");
-            });
+            modelBuilder.Entity<Test>()
+                .HasMany(t => t.Groups)
+                .WithMany(g => g.Tests)
+                .UsingEntity<TestGroup>(
+                    j => j
+                        .HasOne(x => x.Group)
+                        .WithMany()
+                        .HasForeignKey(x => x.GroupId)
+                        .OnDelete(DeleteBehavior.Cascade),
+                    j => j
+                        .HasOne(x => x.Test)
+                        .WithMany(t => t.TestGroups)
+                        .HasForeignKey(x => x.TestId)
+                        .OnDelete(DeleteBehavior.Cascade),
+                    j =>
+                    {
+                        j.HasKey(x => new { x.TestId, x.GroupId });
+                        j.ToTable("test_groups");
+                    });
 
-            modelBuilder.Entity<TestProject>(e =>
-            {
-                e.HasKey(tp => new { tp.TestId, tp.ProjectId });
-                e.ToTable("test_projects");
-            });
+            modelBuilder.Entity<Test>()
+                .HasMany(t => t.Courses)
+                .WithMany(c => c.Tests)
+                .UsingEntity<TestCourse>(
+                    j => j
+                        .HasOne(x => x.Course)
+                        .WithMany(c => c.TestCourses)
+                        .HasForeignKey(x => x.CourseId)
+                        .OnDelete(DeleteBehavior.Cascade),
+                    j => j
+                        .HasOne(x => x.Test)
+                        .WithMany(t => t.TestCourses)
+                        .HasForeignKey(x => x.TestId)
+                        .OnDelete(DeleteBehavior.Cascade),
+                    j =>
+                    {
+                        j.HasKey(x => new { x.TestId, x.CourseId });
+                        j.ToTable("test_courses");
+                    });
 
-            modelBuilder.Entity<TestCourse>(e =>
-            {
-                e.HasKey(tc => new { tc.TestId, tc.CourseId });
-                e.ToTable("test_courses");
-            });
+            modelBuilder.Entity<Test>()
+                .HasMany(t => t.Projects)
+                .WithMany(p => p.Tests)
+                .UsingEntity<TestProject>(
+                    j => j
+                        .HasOne(x => x.Project)
+                        .WithMany(p => p.TestProject)
+                        .HasForeignKey(x => x.ProjectId)
+                        .OnDelete(DeleteBehavior.Cascade),
+                    j => j
+                        .HasOne(x => x.Test)
+                        .WithMany(t => t.TestProjects)
+                        .HasForeignKey(x => x.TestId)
+                        .OnDelete(DeleteBehavior.Cascade),
+                    j =>
+                    {
+                        j.HasKey(x => new { x.TestId, x.ProjectId });
+                        j.ToTable("test_projects");
+                    });
 
-            modelBuilder.Entity<TestGroup>(e =>
-            {
-                e.HasKey(tg => new { tg.TestId, tg.GroupId });
-                e.ToTable("test_groups");
-            });
-
-            modelBuilder.Entity<TestDirection>(e =>
-            {
-                e.HasKey(td => new { td.TestId, td.DirectionId });
-                e.ToTable("test_directions");
-            });
+            modelBuilder.Entity<Test>()
+                .HasMany(t => t.Directions)
+                .WithMany(d => d.Tests)
+                .UsingEntity<TestDirection>(
+                    j => j
+                        .HasOne(x => x.Direction)
+                        .WithMany(d => d.TestDirection)
+                        .HasForeignKey(x => x.DirectionId)
+                        .OnDelete(DeleteBehavior.Cascade),
+                    j => j
+                        .HasOne(x => x.Test)
+                        .WithMany(t => t.TestDirections)
+                        .HasForeignKey(x => x.TestId)
+                        .OnDelete(DeleteBehavior.Cascade),
+                    j =>
+                    {
+                        j.HasKey(x => new { x.TestId, x.DirectionId });
+                        j.ToTable("test_directions");
+                    });
 
             modelBuilder.Entity<Question>(e =>
             {
@@ -236,7 +261,7 @@ namespace TestingPlatform.Infrastructure {
             modelBuilder.Entity<Attempt>(e =>
             {
                 e.HasKey(x => x.Id);
-                e.Property(e => e.StartedAt).HasDefaultValue(DateTimeOffset.UtcNow);
+                e.Property(e => e.StartedAt).HasDefaultValue(DateTime.UtcNow);
                 e.Property(x => x.TestId).IsRequired();
                 e.Property(x => x.StudentId).IsRequired();
 

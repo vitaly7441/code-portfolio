@@ -38,12 +38,12 @@ public class UpdateTestRequest
     /// Время публикации для студентов
     /// </summary>
     [Required]
-    public DateTimeOffset PublishedAt { get; set; }
+    public DateTime PublishedAt { get; set; }
     /// <summary>
     /// Срок
     /// </summary>
     [Required]
-    public DateTimeOffset Deadline { get; set; }
+    public DateTime Deadline { get; set; }
     /// <summary>
     /// Длительность
     /// </summary>
@@ -60,4 +60,10 @@ public class UpdateTestRequest
     /// Попытки
     /// </summary>
     public int? MaxAttempts { get; set; }
+    
+    public List<int> Students { get; set; } = new();
+    public List<int> Projects { get; set; } = new();
+    public List<int> Courses { get; set; } = new();
+    public List<int> Groups { get; set; } = new();
+    public List<int> Directions { get; set; } = new();
 }

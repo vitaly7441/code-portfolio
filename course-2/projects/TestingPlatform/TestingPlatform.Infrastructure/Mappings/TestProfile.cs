@@ -10,12 +10,11 @@ public class TestProfile : Profile
     {
         CreateMap<Test, TestDto>();
         CreateMap<TestDto, Test>()
-            .ForMember(d => d.Questions, o => o.Ignore())
-            .ForMember(d => d.TestStudents, o => o.Ignore())
-            .ForMember(d => d.TestProjects, o => o.Ignore())
-            .ForMember(d => d.Courses, o => o.Ignore())
-            .ForMember(d => d.TestCourses, o => o.Ignore())
-            .ForMember(d => d.TestGroups, o => o.Ignore())
-            .ForMember(d => d.TestDirections, o => o.Ignore());
+            .ForMember(d => d.Questions,  o => o.Ignore())
+            .ForMember(d => d.Students,   o => o.Ignore())
+            .ForMember(d => d.Projects,   o => o.Ignore())
+            .ForMember(d => d.Courses,    o => o.Ignore())
+            .ForMember(d => d.Groups,     o => o.Ignore())
+            .ForMember(d => d.Directions, o => o.Ignore());
     }
 }
