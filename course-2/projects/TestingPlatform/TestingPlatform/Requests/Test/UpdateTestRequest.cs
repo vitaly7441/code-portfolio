@@ -30,10 +30,10 @@ public class UpdateTestRequest
     /// Тип теста
     /// </summary>
     public TestType Type { get; set; }
-    /// <summary>
-    /// Тип вопроса
-    /// </summary>
-    public AnswerType AnswerType { get; set; }
+    // /// <summary>
+    // /// Тип вопроса
+    // /// </summary>
+    // public AnswerType AnswerType { get; set; }
     /// <summary>
     /// Время публикации для студентов
     /// </summary>
@@ -48,10 +48,10 @@ public class UpdateTestRequest
     /// Длительность
     /// </summary>
     public int? DurationMinutes { get; set; }
-    /// <summary>
-    /// Публичность
-    /// </summary>
-    public bool IsPublic { get; set; }
+    // /// <summary>
+    // /// Публичность
+    // /// </summary>
+    // public bool IsPublic { get; set; }
     /// <summary>
     /// Проходной балл
     /// </summary>

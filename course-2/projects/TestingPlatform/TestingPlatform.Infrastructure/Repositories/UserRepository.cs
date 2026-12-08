@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using TestingPlatform.Application.Dtos;
 using TestingPlatform.Application.Interfaces;
 using TestingPlatform.Domain.Models;
+using TestingPlatform.Infrastructure.Exceptions;
 
 namespace TestingPlatform.Infrastructure.Repositories
 {
@@ -22,7 +23,7 @@ namespace TestingPlatform.Infrastructure.Repositories
                 .FirstOrDefaultAsync(u => u.Id == id);
 
             if (user is null)
-                throw new Exception("Пользователь не найден.");
+                throw new EntityNotFoundException("Пользователь не найден.");
 
             return mapper.Map<UserDto>(user);
         }
@@ -48,7 +49,7 @@ namespace TestingPlatform.Infrastructure.Repositories
 
             if (user == null)
             {
-                throw new Exception("Пользователь не найден");
+                throw new EntityNotFoundException("Пользователь не найден");
             }
 
             if (appDbContext.Users.Any(u => u.Login == userDto.Login))
@@ -67,7 +68,7 @@ namespace TestingPlatform.Infrastructure.Repositories
         {
             var user = await appDbContext.Users.FirstOrDefaultAsync(u => u.Id == id);
             if (user is null)
-                throw new Exception("Пользователь не найден.");
+                throw new EntityNotFoundException("Пользователь не найден.");
 
             appDbContext.Users.Remove(user);
             appDbContext.SaveChangesAsync();

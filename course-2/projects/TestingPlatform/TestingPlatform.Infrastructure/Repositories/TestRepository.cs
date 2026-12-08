@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using TestingPlatform.Application.Interfaces;
 using TestingPlatform.Application.Dtos;
 using TestingPlatform.Domain.Models;
+using TestingPlatform.Infrastructure.Exceptions;
 
 namespace TestingPlatform.Infrastructure.Repositories;
 
@@ -98,7 +99,7 @@ public class TestRepository(AppDbContext appDbContext, IMapper mapper) : ITestRe
 
         if (test == null)
         {
-            throw new Exception("Тест не найден.");
+            throw new EntityNotFoundException("Тест не найден.");
         }
 
         await RefreshPublicationStatusesAsync();
@@ -192,7 +193,7 @@ public class TestRepository(AppDbContext appDbContext, IMapper mapper) : ITestRe
             .FirstOrDefaultAsync(t => t.Id == testDto.Id);
 
         if (test == null)
-            throw new Exception("Тест не найден");
+            throw new EntityNotFoundException("Тест не найден");
         
         test.Title = testDto.Title;
         test.Description = testDto.Description;
@@ -215,7 +216,7 @@ public class TestRepository(AppDbContext appDbContext, IMapper mapper) : ITestRe
         var test = await appDbContext.Tests.FirstOrDefaultAsync(t => t.Id == id);
         
         if (test is null)
-            throw new Exception("Тест не найден.");
+            throw new EntityNotFoundException("Тест не найден.");
         
         appDbContext.Tests.Remove(test);
         

@@ -1,0 +1,50 @@
+2026-12-08 17:25:06.220 +03:00 [WRN] The foreign key property 'Attempt.StudentId1' was created in shadow state because a conflicting property with the simple name 'StudentId' exists in the entity type, but is either not mapped, is already used for another relationship, or is incompatible with the associated primary key type. See https://aka.ms/efcore-relationships for information on mapping relationships in EF Core.
+2026-12-08 17:25:06.250 +03:00 [WRN] The foreign key property 'TestResult.StudentId1' was created in shadow state because a conflicting property with the simple name 'StudentId' exists in the entity type, but is either not mapped, is already used for another relationship, or is incompatible with the associated primary key type. See https://aka.ms/efcore-relationships for information on mapping relationships in EF Core.
+2026-12-08 17:25:06.250 +03:00 [WRN] The foreign key property 'UserAttemptAnswer.QuestionId1' was created in shadow state because a conflicting property with the simple name 'QuestionId' exists in the entity type, but is either not mapped, is already used for another relationship, or is incompatible with the associated primary key type. See https://aka.ms/efcore-relationships for information on mapping relationships in EF Core.
+2026-12-08 17:25:06.250 +03:00 [WRN] The foreign key property 'UserSelectedOption.AnswerId1' was created in shadow state because a conflicting property with the simple name 'AnswerId' exists in the entity type, but is either not mapped, is already used for another relationship, or is incompatible with the associated primary key type. See https://aka.ms/efcore-relationships for information on mapping relationships in EF Core.
+2026-12-08 17:25:06.250 +03:00 [WRN] The foreign key property 'UserSelectedOption.UserAttemptAnswerId1' was created in shadow state because a conflicting property with the simple name 'UserAttemptAnswerId' exists in the entity type, but is either not mapped, is already used for another relationship, or is incompatible with the associated primary key type. See https://aka.ms/efcore-relationships for information on mapping relationships in EF Core.
+2026-12-08 17:25:06.401 +03:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2026-12-08 17:25:06.407 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2026-12-08 17:25:06.412 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2026-12-08 17:25:06.421 +03:00 [INF] No migrations were applied. The database is already up to date.
+2026-12-08 17:25:06.493 +03:00 [INF] Now listening on: http://localhost:5221
+2026-12-08 17:25:06.495 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-08 17:25:06.495 +03:00 [INF] Hosting environment: Development
+2026-12-08 17:25:06.495 +03:00 [INF] Content root path: /Users/vitaly/Desktop/code-portfolio/course-2/projects/TestingPlatform/TestingPlatform
+2026-12-08 17:25:07.528 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5221/swagger/index.html - null null
+2026-12-08 17:25:07.660 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5221/swagger/index.html - 200 null text/html;charset=utf-8 133.7586ms
+2026-12-08 17:25:07.832 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5221/swagger/v1/swagger.json - null null
+2026-12-08 17:25:07.915 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5221/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 83.0404ms
+2026-12-08 17:25:11.658 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5221/api/Questions - null null
+2026-12-08 17:25:11.664 +03:00 [WRN] Failed to determine the https port for redirect.
+2026-12-08 17:25:11.668 +03:00 [INF] Executing endpoint 'TestingPlatform.Controllers.QuestionsController.GetAll (TestingPlatform)'
+2026-12-08 17:25:11.709 +03:00 [INF] Route matched with {action = "GetAll", controller = "Questions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller TestingPlatform.Controllers.QuestionsController (TestingPlatform).
+2026-12-08 17:25:11.952 +03:00 [INF] Executing action method TestingPlatform.Controllers.QuestionsController.GetAll (TestingPlatform) - Validation state: "Valid"
+2026-12-08 17:25:11.954 +03:00 [INF] Получен запрос на получение всех вопросов
+2026-12-08 17:25:12.258 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "q"."Id", "q"."AnswerType", "q"."Description", "q"."IsScoring", "q"."MaxScore", "q"."Number", "q"."TestId", "q"."Text"
+FROM "Questions" AS "q"
+2026-12-08 17:25:12.297 +03:00 [INF] Executed action method TestingPlatform.Controllers.QuestionsController.GetAll (TestingPlatform), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 339.6792ms.
+2026-12-08 17:25:12.304 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[TestingPlatform.Responses.Question.QuestionResponse, TestingPlatform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 17:25:12.328 +03:00 [INF] Executed action TestingPlatform.Controllers.QuestionsController.GetAll (TestingPlatform) in 616.5161ms
+2026-12-08 17:25:12.328 +03:00 [INF] Executed endpoint 'TestingPlatform.Controllers.QuestionsController.GetAll (TestingPlatform)'
+2026-12-08 17:25:12.337 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5221/api/Questions - 200 null application/json; charset=utf-8 679.3062ms
+2026-12-08 17:25:48.838 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5221/api/Questions - null null
+2026-12-08 17:25:48.851 +03:00 [INF] Executing endpoint 'TestingPlatform.Controllers.QuestionsController.GetAll (TestingPlatform)'
+2026-12-08 17:25:48.852 +03:00 [INF] Route matched with {action = "GetAll", controller = "Questions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller TestingPlatform.Controllers.QuestionsController (TestingPlatform).
+2026-12-08 17:25:48.856 +03:00 [INF] Executing action method TestingPlatform.Controllers.QuestionsController.GetAll (TestingPlatform) - Validation state: "Valid"
+2026-12-08 17:25:48.856 +03:00 [INF] Получен запрос на получение всех вопросов
+2026-12-08 17:25:48.908 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "q"."Id", "q"."AnswerType", "q"."Description", "q"."IsScoring", "q"."MaxScore", "q"."Number", "q"."TestId", "q"."Text"
+FROM "Questions" AS "q"
+2026-12-08 17:25:48.910 +03:00 [INF] Executed action method TestingPlatform.Controllers.QuestionsController.GetAll (TestingPlatform), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 53.6315ms.
+2026-12-08 17:25:48.910 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[TestingPlatform.Responses.Question.QuestionResponse, TestingPlatform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-08 17:25:48.911 +03:00 [INF] Executed action TestingPlatform.Controllers.QuestionsController.GetAll (TestingPlatform) in 58.9001ms
+2026-12-08 17:25:48.912 +03:00 [INF] Executed endpoint 'TestingPlatform.Controllers.QuestionsController.GetAll (TestingPlatform)'
+2026-12-08 17:25:48.912 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5221/api/Questions - 200 null application/json; charset=utf-8 74.3712ms
+2026-12-08 17:28:01.395 +03:00 [INF] Application is shutting down...

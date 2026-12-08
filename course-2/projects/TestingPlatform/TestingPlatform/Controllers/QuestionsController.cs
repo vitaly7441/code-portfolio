@@ -1,31 +1,48 @@
-﻿//using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
+using TestingPlatform.Application.Dtos;
+using TestingPlatform.Application.Interfaces;
+using TestingPlatform.Requests.Question;
+using TestingPlatform.Responses.Question;
 
-//namespace TestingPlatform.Controllers;
+namespace TestingPlatform.Controllers;
 
-//[ApiController]
-//[Route("api/[controller]")]
-//public class QuestionsController : ControllerBase
-//{
-//    [HttpGet]
-//    public IActionResult GetAllQuestions() => Ok("Список всех вопросов");
+[ApiController]
+[Route("api/[controller]")]
+public class QuestionsController(IQuestionRepository questionRepository, IMapper mapper) : ControllerBase
+{
+    [HttpGet]
+    public async Task<IActionResult> GetAll()
+    {
+        var questions = await questionRepository.GetAllAsync();
+        return Ok(mapper.Map<IEnumerable<QuestionResponse>>(questions));
+    }
 
-//    [HttpGet("{id}")]
-//    public IActionResult GetQuestionById(int id)
-//    {
-//        if (id == 1)
-//            return Ok("Вопрос 1");
-//        return NotFound();
-//    }
+    [HttpGet("{id:int}")]
+    public async Task<IActionResult> GetById(int id)
+    {
+        var question = await questionRepository.GetByIdAsync(id);
+        return Ok(mapper.Map<QuestionResponse>(question));
+    }
 
-//    [HttpGet("by-test/{testId}")]
-//    public IActionResult GetQuestionsByTestId(int testId) => Ok($"Вопросы для теста {testId}");
+    [HttpPost]
+    public async Task<IActionResult> Create([FromBody] CreateQuestionRequest request)
+    {
+        var id = await questionRepository.CreateAsync(mapper.Map<QuestionDto>(request));
+        return StatusCode(StatusCodes.Status201Created, new { Id = id });
+    }
+    
+    [HttpPut("{id:int}")]
+    public async Task<IActionResult> Update([FromBody] UpdateQuestionRequest request)
+    {
+        await questionRepository.UpdateAsync(mapper.Map<QuestionDto>(request));
+        return NoContent();
+    }
 
-//    [HttpPost]
-//    public IActionResult CreateQuestion() => Created("/api/questions/1", "Вопрос создан");
-
-//    [HttpPut("{id}")]
-//    public IActionResult UpdateQuestion(int id) => NoContent();
-
-//    [HttpDelete("{id}")]
-//    public IActionResult DeleteQuestion(int id) => NoContent();
-//}
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        await questionRepository.DeleteAsync(id);
+        return NoContent();
+    }
+}

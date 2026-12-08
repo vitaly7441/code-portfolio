@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using TestingPlatform.Application.Dtos;
 using TestingPlatform.Application.Interfaces;
 using TestingPlatform.Domain.Models;
+using TestingPlatform.Infrastructure.Exceptions;
 
 namespace TestingPlatform.Infrastructure.Repositories;
 
@@ -24,7 +25,7 @@ public class AnswerRepository(AppDbContext appDbContext, IMapper mapper) : IAnsw
         
         if  (answer == null)
         {
-            throw new Exception("Ответ не найден.");
+            throw new EntityNotFoundException("Ответ не найден.");
         }
         return mapper.Map<AnswerDto>(answer);
     }
@@ -35,7 +36,7 @@ public class AnswerRepository(AppDbContext appDbContext, IMapper mapper) : IAnsw
             .AnyAsync(q => q.Id == answerDto.QuestionId);
         
         if (!questionExists)
-            throw new Exception("Вопрос не найден.");
+            throw new EntityNotFoundException("Вопрос не найден.");
         
         var answer = mapper.Map<Answer>(answerDto);
         
@@ -51,12 +52,12 @@ public class AnswerRepository(AppDbContext appDbContext, IMapper mapper) : IAnsw
             .FirstOrDefaultAsync(a => a.Id == answerDto.Id);
 
         if (answer is null)
-            throw new Exception("Ответ не найден.");
+            throw new EntityNotFoundException("Ответ не найден.");
         
         var questionExists = await appDbContext.Questions
             .AnyAsync(q => q.Id == answerDto.QuestionId);
         if (!questionExists)
-            throw new Exception("Вопрос не найден.");
+            throw new EntityNotFoundException("Вопрос не найден.");
         
         answer.Text = answerDto.Text;
         answer.IsCorrect = answerDto.IsCorrect;
@@ -71,7 +72,7 @@ public class AnswerRepository(AppDbContext appDbContext, IMapper mapper) : IAnsw
             .FirstOrDefaultAsync(a => a.Id == id);
         
         if (answer is null)
-            throw new Exception("Ответ не найден.");
+            throw new EntityNotFoundException("Ответ не найден.");
         
         appDbContext.Answers.Remove(answer);
         await appDbContext.SaveChangesAsync();
