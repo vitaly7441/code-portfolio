@@ -5,10 +5,12 @@ using TestingPlatform.Requests.Group;
 using TestingPlatform.Responses.Group;
 using TestingPlatform.Application.Dtos;
 using TestingPlatform.Application.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 
 namespace TestingPlatform.Controllers
 {
     [ApiController]
+    [Authorize(Roles = "Manager")]
     [Route("api/[controller]")]
     public class GroupsController(IGroupRepository groupRepository, IMapper mapper) : ControllerBase
     {

@@ -4,10 +4,12 @@ using TestingPlatform.Application.Dtos;
 using TestingPlatform.Application.Interfaces;
 using TestingPlatform.Requests.Question;
 using TestingPlatform.Responses.Question;
+using Microsoft.AspNetCore.Authorization;
 
 namespace TestingPlatform.Controllers;
 
 [ApiController]
+[Authorize(Roles = "Manager")]
 [Route("api/[controller]")]
 public class QuestionsController(IQuestionRepository questionRepository, IMapper mapper) : ControllerBase
 {

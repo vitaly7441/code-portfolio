@@ -5,6 +5,7 @@ using TestingPlatform.Application.Dtos;
 using TestingPlatform.Application.Interfaces;
 using TestingPlatform.Domain.Models;
 using TestingPlatform.Infrastructure.Exceptions;
+using BCrypt.Net;
 
 namespace TestingPlatform.Infrastructure.Repositories
 {
@@ -35,7 +36,7 @@ namespace TestingPlatform.Infrastructure.Repositories
             user.FirstName = userDto.FirstName;
             user.LastName = userDto.LastName;
             user.MiddleName = userDto.MiddleName;
-            user.PasswordHash = userDto.Password;
+            user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(userDto.Password);
             
             await appDbContext.AddAsync(user);
             await appDbContext.SaveChangesAsync();

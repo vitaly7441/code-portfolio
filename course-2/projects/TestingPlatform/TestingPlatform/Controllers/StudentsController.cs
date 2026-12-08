@@ -7,10 +7,12 @@ using TestingPlatform.Application.Interfaces;
 using TestingPlatform.Domain.Enums;
 using TestingPlatform.Domain.Models;
 using TestingPlatform.Infrastructure;
+using Microsoft.AspNetCore.Authorization;
 
 namespace TestingPlatform.Controllers
 {
 	[ApiController]
+    [Authorize]
 	[Route("api/[controller]")]
 	public class StudentsController(IStudentRepository studentRepository, IUserRepository userRepository, IMapper mapper):ControllerBase
 	{

@@ -5,10 +5,12 @@ using TestingPlatform.Application.Interfaces;
 using TestingPlatform.Domain.Models;
 using TestingPlatform.Requests.Answer;
 using TestingPlatform.Responses.Answer;
+using Microsoft.AspNetCore.Authorization;
 
 namespace TestingPlatform.Controllers;
 
 [ApiController]
+[Authorize(Roles = "Manager")]
 [Route("api/[controller]")]
 public class AnswersController(IAnswerRepository answerRepository, IMapper mapper) : ControllerBase
 {

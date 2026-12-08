@@ -36,7 +36,6 @@ namespace TestingPlatform.Domain.Models
         /// <summary>
         /// Имя
         /// </summary>
-        [Required]
         public string FirstName { get; set; }
 
         /// <summary>
@@ -58,7 +57,7 @@ namespace TestingPlatform.Domain.Models
         /// <summary>
         /// Время создания
         /// </summary>
-        public DateTime CreatedAt { get; set; }
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
         /// <summary>
         /// Если роль студент - должна быть запись в таблице Student

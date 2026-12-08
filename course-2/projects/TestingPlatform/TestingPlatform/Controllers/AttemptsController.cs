@@ -3,10 +3,12 @@ using Microsoft.AspNetCore.Mvc;
 using TestingPlatform.Requests.Attempt;
 using TestingPlatform.Application.Dtos;
 using TestingPlatform.Application.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 
 namespace TestingPlatform.Controllers;
 
 [ApiController]
+[Authorize(Roles = "Student")]
 [Route("api/[controller]")]
 [ProducesResponseType(StatusCodes.Status401Unauthorized)]
 [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
